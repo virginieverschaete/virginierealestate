@@ -7,7 +7,7 @@ import os, html, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SLUG = "sao-martinho-apartments-p3x9d"
-MAPS = ""  # Google Maps link of the project; button appears as soon as this is filled in
+MAPS = "https://maps.app.goo.gl/oTKxpLj2KT5qPNVs9"
 WA = "351920445059"
 
 # Available units (price list Sept 2026; sold: E, I, J, N, O)
