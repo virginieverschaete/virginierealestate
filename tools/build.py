@@ -146,6 +146,7 @@ def build_town(lang, slug, t):
     <div class="eyebrow">{L['eyebrow']}</div>
     <h1>{html.escape(tt['h1'])}</h1>
     <p class="lead">{html.escape(tt['intro'])}</p>
+    {('<p class="mine">' + html.escape(tt['mine']) + ' <span>— Virginie</span></p>') if tt.get('mine') else ''}
   </div>
 </section>
 <section class="town-body">
