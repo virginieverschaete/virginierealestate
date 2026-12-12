@@ -297,6 +297,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .fold[open]>summary{margin-bottom:18px}
 .fold.light>summary{color:var(--gold);border-color:rgba(243,238,229,.25)}
 .contract-types.fold>summary{font:400 24px var(--display);letter-spacing:0;text-transform:none;color:var(--ink)}
+.areas+.contact{border-top:1px solid var(--line)}
+.reviews.cream figure{background:#fff}
 </style>
 </head>
 <body>
@@ -305,11 +307,11 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <a class="logo" href="#top"><img alt="Virginie Real Estate" height="60" src="../img/logo-main.svg" width="230"/></a>
 <button aria-controls="mainNav" aria-expanded="false" class="menu-btn" id="menuBtn">MENU</button>
 <nav id="mainNav">
+<a data-i18n="nav_about" href="#about">Over mij</a>
 <a data-i18n="nav_sell" href="#selling">Verkopen</a>
 <a data-i18n="nav_buy" href="#buying">Kopen</a>
 <a data-i18n="nav_forsale" href="#for-sale">Te koop</a>
 <a data-i18n="nav_areas" href="#areas">Regio</a>
-<a data-i18n="nav_about" href="#about">Over mij</a>
 <a data-i18n="nav_contact" href="#contact">Contact</a>
 <div aria-label="Language" class="langs" role="group">
 <a class="lng" data-lang="en" href="../" hreflang="en">EN</a>
@@ -339,6 +341,36 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <div><strong>EN · NL · FR · PT</strong><span data-i18n="f2_d">Vier talen</span></div>
 <div><strong data-i18n="f3_t">Van begin tot eind</strong><span data-i18n="f3_d">Van eerste bezoek tot escritura</span></div>
 </div>
+</div>
+</section>
+<section class="about" id="about">
+<div class="wrap about-grid">
+<div class="portrait"><img alt="Portrait of Virginie Verschaete" height="1483" loading="lazy" src="../img/virginie-about.jpg" width="1000"/></div>
+<div>
+<div class="eyebrow" data-i18n="about_eyebrow">Over mij</div>
+<h2 data-i18n="about_title">Olá, ik ben Virginie.</h2>
+<p data-i18n="about_p1">Ik ben Belgische en woon in Foz do Arelho, dicht bij de zee. Hier voel ik me echt thuis. De golven, het licht en de natuur geven me elke dag een gevoel van vrijheid. In Baleal, met de zee en de golven, voel ik me helemaal vrij.</p>
+<p data-i18n="about_art">Mijn liefde voor vastgoed komt uit mijn liefde voor kunst, en voor architectuur in het bijzonder: hoe een huis het licht vangt, hoe een plek je laat ademen. Ik bouwde zelf een wellnesscentrum en richtte het ook zelf in, warm en cozy. Sindsdien laten interieurs me niet meer los.</p>
+<p data-i18n="about_born">Sinds 2017 werk ik met woningen, en het voelt als iets waarvoor ik geboren ben. Daarom krijgt het al mijn focus, tot in het kleinste detail.</p>
+<details class="fold"><summary data-i18n="more_about">Lees meer over mijn achtergrond</summary>
+<p data-i18n="about_bg">Mijn achtergrond is bedrijfseconomie: ik behaalde een master GAS Bedrijfseconomie aan de KU Leuven en een Europese master in sportmanagement. In België baatte ik een exclusief wellnesscenter uit. Daar leerde ik wat premium service betekent. In 2017 bouwde ik mijn eerste huis in Portugal, daarna volgden er nog drie, allemaal verhuurd als vakantiewoning (Alojamento Local). Vanuit die ervaring maakte ik de overstap naar vastgoedmakelaar. Ik bekijk elk pand dus door de ogen van een eigenaar, een bouwheer en een investeerder.</p>
+<p data-i18n="about_p2">Of het nu gaat om een gezinswoning, een bouwgrond of een exclusieve villa: elke klant krijgt dezelfde aanpak. Eerlijk advies, heldere communicatie en iemand die betrokken blijft tot de sleutels worden overgedragen.</p>
+<p data-i18n="about_p3">Ik hou van uitdagingen. Ik ben gedreven en, ik geef het toe, een perfectionist. Ik bereid elk bezoek zorgvuldig voor, volg elk dossier van dichtbij op en beantwoord elke vraag, want bij de aan- of verkoop van een woning is er geen plaats voor halve maatregelen.</p>
+</details>
+<div class="creds">
+<div><strong>KU Leuven</strong><span data-i18n="cred1_d">Bedrijfseconomie</span></div>
+<div><strong data-i18n="cred2_t">Sinds 2017</strong><span data-i18n="cred2_d">Bouwen en verhuren in Portugal</span></div>
+<div><strong data-i18n="cred3_t">4 huizen</strong><span data-i18n="cred3_d">Gebouwd en verhuurd als vakantiewoning</span></div>
+</div>
+<div class="sig">Virginie Verschaete</div>
+</div>
+</div>
+</section>
+<section class="reviews cream" hidden="" id="reviews">
+<div class="wrap">
+<div class="eyebrow" data-i18n="rev_eyebrow">Ervaringen van klanten</div>
+<h2 data-i18n="rev_title">In de woorden van mijn klanten.</h2>
+<div class="rev-grid" id="revGrid"></div>
 </div>
 </section>
 <section class="services" id="services">
@@ -525,36 +557,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <li data-town="lourinha"><h3><a href="areas/lourinha/">Lourinhã</a></h3><p class="mine" data-i18n="my_lou">Aan een strandbar, met de voeten bijna in het zand. Gewoon ik, de zee en de natuur.</p></li>
 </ul>
 </div>
-</div>
-</section>
-<section class="about" id="about">
-<div class="wrap about-grid">
-<div class="portrait"><img alt="Portrait of Virginie Verschaete" height="1483" loading="lazy" src="../img/virginie-about.jpg" width="1000"/></div>
-<div>
-<div class="eyebrow" data-i18n="about_eyebrow">Over mij</div>
-<h2 data-i18n="about_title">Olá, ik ben Virginie.</h2>
-<p data-i18n="about_p1">Ik ben Belgische en woon in Foz do Arelho, dicht bij de zee. Hier voel ik me echt thuis. De golven, het licht en de natuur geven me elke dag een gevoel van vrijheid. In Baleal, met de zee en de golven, voel ik me helemaal vrij.</p>
-<p data-i18n="about_art">Mijn liefde voor vastgoed komt uit mijn liefde voor kunst, en voor architectuur in het bijzonder: hoe een huis het licht vangt, hoe een plek je laat ademen. Ik bouwde zelf een wellnesscentrum en richtte het ook zelf in, warm en cozy. Sindsdien laten interieurs me niet meer los.</p>
-<p data-i18n="about_born">Sinds 2017 werk ik met woningen, en het voelt als iets waarvoor ik geboren ben. Daarom krijgt het al mijn focus, tot in het kleinste detail.</p>
-<details class="fold"><summary data-i18n="more_about">Lees meer over mijn achtergrond</summary>
-<p data-i18n="about_bg">Mijn achtergrond is bedrijfseconomie: ik behaalde een master GAS Bedrijfseconomie aan de KU Leuven en een Europese master in sportmanagement. In België baatte ik een exclusief wellnesscenter uit. Daar leerde ik wat premium service betekent. In 2017 bouwde ik mijn eerste huis in Portugal, daarna volgden er nog drie, allemaal verhuurd als vakantiewoning (Alojamento Local). Vanuit die ervaring maakte ik de overstap naar vastgoedmakelaar. Ik bekijk elk pand dus door de ogen van een eigenaar, een bouwheer en een investeerder.</p>
-<p data-i18n="about_p2">Of het nu gaat om een gezinswoning, een bouwgrond of een exclusieve villa: elke klant krijgt dezelfde aanpak. Eerlijk advies, heldere communicatie en iemand die betrokken blijft tot de sleutels worden overgedragen.</p>
-<p data-i18n="about_p3">Ik hou van uitdagingen. Ik ben gedreven en, ik geef het toe, een perfectionist. Ik bereid elk bezoek zorgvuldig voor, volg elk dossier van dichtbij op en beantwoord elke vraag, want bij de aan- of verkoop van een woning is er geen plaats voor halve maatregelen.</p>
-</details>
-<div class="creds">
-<div><strong>KU Leuven</strong><span data-i18n="cred1_d">Bedrijfseconomie</span></div>
-<div><strong data-i18n="cred2_t">Sinds 2017</strong><span data-i18n="cred2_d">Bouwen en verhuren in Portugal</span></div>
-<div><strong data-i18n="cred3_t">4 huizen</strong><span data-i18n="cred3_d">Gebouwd en verhuurd als vakantiewoning</span></div>
-</div>
-<div class="sig">Virginie Verschaete</div>
-</div>
-</div>
-</section>
-<section class="reviews" hidden="" id="reviews">
-<div class="wrap">
-<div class="eyebrow" data-i18n="rev_eyebrow">Ervaringen van klanten</div>
-<h2 data-i18n="rev_title">In de woorden van mijn klanten.</h2>
-<div class="rev-grid" id="revGrid"></div>
 </div>
 </section>
 <section class="contact cream" id="contact">

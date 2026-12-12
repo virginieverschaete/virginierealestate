@@ -297,6 +297,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .fold[open]>summary{margin-bottom:18px}
 .fold.light>summary{color:var(--gold);border-color:rgba(243,238,229,.25)}
 .contract-types.fold>summary{font:400 24px var(--display);letter-spacing:0;text-transform:none;color:var(--ink)}
+.areas+.contact{border-top:1px solid var(--line)}
+.reviews.cream figure{background:#fff}
 </style>
 </head>
 <body>
@@ -305,11 +307,11 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <a class="logo" href="#top"><img alt="Virginie Real Estate" height="60" src="../img/logo-main.svg" width="230"/></a>
 <button aria-controls="mainNav" aria-expanded="false" class="menu-btn" id="menuBtn">MENU</button>
 <nav id="mainNav">
+<a data-i18n="nav_about" href="#about">À propos</a>
 <a data-i18n="nav_sell" href="#selling">Vendre</a>
 <a data-i18n="nav_buy" href="#buying">Acheter</a>
 <a data-i18n="nav_forsale" href="#for-sale">À vendre</a>
 <a data-i18n="nav_areas" href="#areas">Régions</a>
-<a data-i18n="nav_about" href="#about">À propos</a>
 <a data-i18n="nav_contact" href="#contact">Contact</a>
 <div aria-label="Language" class="langs" role="group">
 <a class="lng" data-lang="en" href="../" hreflang="en">EN</a>
@@ -339,6 +341,36 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <div><strong>EN · NL · FR · PT</strong><span data-i18n="f2_d">Quatre langues</span></div>
 <div><strong data-i18n="f3_t">Du début à la fin</strong><span data-i18n="f3_d">De la première visite à l'escritura</span></div>
 </div>
+</div>
+</section>
+<section class="about" id="about">
+<div class="wrap about-grid">
+<div class="portrait"><img alt="Portrait of Virginie Verschaete" height="1483" loading="lazy" src="../img/virginie-about.jpg" width="1000"/></div>
+<div>
+<div class="eyebrow" data-i18n="about_eyebrow">À propos</div>
+<h2 data-i18n="about_title">Olá, je suis Virginie.</h2>
+<p data-i18n="about_p1">Je suis belge et je vis à Foz do Arelho, tout près de la mer. C'est ici que je me sens vraiment chez moi. Les vagues, la lumière et la nature me donnent chaque jour un sentiment de liberté ; à Baleal, face à la mer et aux vagues, je me sens totalement libre.</p>
+<p data-i18n="about_art">Mon amour de l'immobilier est né de mon amour de l'art, et de l'architecture en particulier : la façon dont une maison capte la lumière, dont un lieu vous laisse respirer. J'ai moi-même construit un centre de bien-être et conçu son aménagement, chaleureux et cosy. Depuis, les intérieurs ne m'ont plus quittée.</p>
+<p data-i18n="about_born">Depuis 2017, je travaille avec des maisons, et j'ai le sentiment d'être faite pour cela. C'est pourquoi j'y consacre toute mon attention, jusqu'au moindre détail.</p>
+<details class="fold"><summary data-i18n="more_about">En savoir plus sur mon parcours</summary>
+<p data-i18n="about_bg">J'ai une formation en économie d'entreprise : un master complémentaire en économie d'entreprise à la KU Leuven et un master européen en management du sport. En Belgique, j'ai dirigé un centre de bien-être haut de gamme, où j'ai appris ce que signifie un service d'exception. En 2017, j'ai construit ma première maison au Portugal, puis trois autres, toutes exploitées en location saisonnière (Alojamento Local). C'est à partir de cette expérience que je suis devenue agente immobilière. Je regarde donc chaque bien avec les yeux d'une propriétaire, d'un maître d'ouvrage et d'une investisseuse.</p>
+<p data-i18n="about_p2">Maison familiale, terrain à bâtir ou villa d'exception : chaque client bénéficie de la même approche. Des conseils honnêtes, une communication claire et une présence jusqu'à la remise des clés.</p>
+<p data-i18n="about_p3">J'ai toujours aimé les défis. Je suis passionnée et, je l'avoue, perfectionniste. Je prépare chaque visite avec soin, je suis chaque dossier de près et je réponds à chaque question, car l'achat ou la vente d'un bien ne laisse aucune place à l'à-peu-près.</p>
+</details>
+<div class="creds">
+<div><strong>KU Leuven</strong><span data-i18n="cred1_d">Économie d'entreprise</span></div>
+<div><strong data-i18n="cred2_t">Depuis 2017</strong><span data-i18n="cred2_d">Construire et louer au Portugal</span></div>
+<div><strong data-i18n="cred3_t">4 maisons</strong><span data-i18n="cred3_d">Construites et louées en saisonnier</span></div>
+</div>
+<div class="sig">Virginie Verschaete</div>
+</div>
+</div>
+</section>
+<section class="reviews cream" hidden="" id="reviews">
+<div class="wrap">
+<div class="eyebrow" data-i18n="rev_eyebrow">Témoignages</div>
+<h2 data-i18n="rev_title">Mes clients en parlent.</h2>
+<div class="rev-grid" id="revGrid"></div>
 </div>
 </section>
 <section class="services" id="services">
@@ -525,36 +557,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <li data-town="lourinha"><h3><a href="areas/lourinha/">Lourinhã</a></h3><p class="mine" data-i18n="my_lou">Dans un bar de plage, presque les pieds dans le sable. Juste moi, la mer et la nature.</p></li>
 </ul>
 </div>
-</div>
-</section>
-<section class="about" id="about">
-<div class="wrap about-grid">
-<div class="portrait"><img alt="Portrait of Virginie Verschaete" height="1483" loading="lazy" src="../img/virginie-about.jpg" width="1000"/></div>
-<div>
-<div class="eyebrow" data-i18n="about_eyebrow">À propos</div>
-<h2 data-i18n="about_title">Olá, je suis Virginie.</h2>
-<p data-i18n="about_p1">Je suis belge et je vis à Foz do Arelho, tout près de la mer. C'est ici que je me sens vraiment chez moi. Les vagues, la lumière et la nature me donnent chaque jour un sentiment de liberté ; à Baleal, face à la mer et aux vagues, je me sens totalement libre.</p>
-<p data-i18n="about_art">Mon amour de l'immobilier est né de mon amour de l'art, et de l'architecture en particulier : la façon dont une maison capte la lumière, dont un lieu vous laisse respirer. J'ai moi-même construit un centre de bien-être et conçu son aménagement, chaleureux et cosy. Depuis, les intérieurs ne m'ont plus quittée.</p>
-<p data-i18n="about_born">Depuis 2017, je travaille avec des maisons, et j'ai le sentiment d'être faite pour cela. C'est pourquoi j'y consacre toute mon attention, jusqu'au moindre détail.</p>
-<details class="fold"><summary data-i18n="more_about">En savoir plus sur mon parcours</summary>
-<p data-i18n="about_bg">J'ai une formation en économie d'entreprise : un master complémentaire en économie d'entreprise à la KU Leuven et un master européen en management du sport. En Belgique, j'ai dirigé un centre de bien-être haut de gamme, où j'ai appris ce que signifie un service d'exception. En 2017, j'ai construit ma première maison au Portugal, puis trois autres, toutes exploitées en location saisonnière (Alojamento Local). C'est à partir de cette expérience que je suis devenue agente immobilière. Je regarde donc chaque bien avec les yeux d'une propriétaire, d'un maître d'ouvrage et d'une investisseuse.</p>
-<p data-i18n="about_p2">Maison familiale, terrain à bâtir ou villa d'exception : chaque client bénéficie de la même approche. Des conseils honnêtes, une communication claire et une présence jusqu'à la remise des clés.</p>
-<p data-i18n="about_p3">J'ai toujours aimé les défis. Je suis passionnée et, je l'avoue, perfectionniste. Je prépare chaque visite avec soin, je suis chaque dossier de près et je réponds à chaque question, car l'achat ou la vente d'un bien ne laisse aucune place à l'à-peu-près.</p>
-</details>
-<div class="creds">
-<div><strong>KU Leuven</strong><span data-i18n="cred1_d">Économie d'entreprise</span></div>
-<div><strong data-i18n="cred2_t">Depuis 2017</strong><span data-i18n="cred2_d">Construire et louer au Portugal</span></div>
-<div><strong data-i18n="cred3_t">4 maisons</strong><span data-i18n="cred3_d">Construites et louées en saisonnier</span></div>
-</div>
-<div class="sig">Virginie Verschaete</div>
-</div>
-</div>
-</section>
-<section class="reviews" hidden="" id="reviews">
-<div class="wrap">
-<div class="eyebrow" data-i18n="rev_eyebrow">Témoignages</div>
-<h2 data-i18n="rev_title">Mes clients en parlent.</h2>
-<div class="rev-grid" id="revGrid"></div>
 </div>
 </section>
 <section class="contact cream" id="contact">

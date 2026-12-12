@@ -294,6 +294,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .fold[open]>summary{margin-bottom:18px}
 .fold.light>summary{color:var(--gold);border-color:rgba(243,238,229,.25)}
 .contract-types.fold>summary{font:400 24px var(--display);letter-spacing:0;text-transform:none;color:var(--ink)}
+.areas+.contact{border-top:1px solid var(--line)}
+.reviews.cream figure{background:#fff}
 </style>
 </head>
 <body>
@@ -303,11 +305,11 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     <a class="logo" href="#top"><img src="img/logo-main.svg" alt="Virginie Real Estate" width="230" height="60"></a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">MENU</button>
     <nav id="mainNav">
+      <a href="#about" data-i18n="nav_about">About</a>
       <a href="#selling" data-i18n="nav_sell">Selling</a>
       <a href="#buying" data-i18n="nav_buy">Buying</a>
       <a href="#for-sale" data-i18n="nav_forsale">For sale</a>
       <a href="#areas" data-i18n="nav_areas">Areas</a>
-      <a href="#about" data-i18n="nav_about">About</a>
       <a href="#contact" data-i18n="nav_contact">Contact</a>
       <div class="langs" role="group" aria-label="Language">
         <a class="lng" data-lang="en" href="#">EN</a>
@@ -340,6 +342,40 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       </div>
     </div>
   </section>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="portrait"><img src="img/virginie-about.jpg" alt="Portrait of Virginie Verschaete" width="1000" height="1483" loading="lazy"></div>
+      <div>
+        <div class="eyebrow" data-i18n="about_eyebrow">About</div>
+        <h2 data-i18n="about_title">Olá, I'm Virginie.</h2>
+        <p data-i18n="about_p1">I'm Belgian and I live in Foz do Arelho, close to the sea. This is where I truly feel at home. The waves, the light and the nature give me a sense of freedom every day; in Baleal, with the sea and the waves, I feel completely free.</p>
+        <p data-i18n="about_art">My love for real estate grew out of my love for art, and for architecture in particular: how a house catches the light, how a place lets you breathe. I built a wellness centre myself and designed its interior, warm and cosy. Since then, interiors have never let me go.</p>
+        <p data-i18n="about_born">I have been working with homes since 2017, and it feels like something I was born to do. That is why it gets my full focus, down to the smallest detail.</p>
+        <details class="fold"><summary data-i18n="more_about">Read more about my background</summary>
+        <p data-i18n="about_bg">My background is in business economics: I hold a postgraduate master's in Business Economics from KU Leuven and a European master's in Sport Management. In Belgium I ran an exclusive wellness centre, where I learned what premium service really means. In 2017 I built my first house in Portugal, followed by three more, all run as holiday rentals (Alojamento Local). From that experience I moved into real estate. I look at every property through the eyes of an owner, a builder and an investor.</p>
+        <p data-i18n="about_p2">Whether it is a family home, a building plot or an exclusive villa, every client gets the same approach: honest advice, clear communication and someone who stays involved until the keys change hands.</p>
+        <p data-i18n="about_p3">I have always loved a challenge. I am driven and, admittedly, a perfectionist. I prepare every viewing carefully, follow every file closely and answer every question, because buying or selling a home leaves no room for half measures.</p>
+        </details>
+        <div class="creds">
+          <div><strong>KU Leuven</strong><span data-i18n="cred1_d">Business economics</span></div>
+          <div><strong data-i18n="cred2_t">Since 2017</strong><span data-i18n="cred2_d">Building and renting in Portugal</span></div>
+          <div><strong data-i18n="cred3_t">4 houses</strong><span data-i18n="cred3_d">Built and run as holiday rentals</span></div>
+        </div>
+        <div class="sig">Virginie Verschaete</div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="reviews cream" id="reviews" hidden>
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="rev_eyebrow">Client stories</div>
+      <h2 data-i18n="rev_title">In the words of my clients.</h2>
+      <div class="rev-grid" id="revGrid"></div>
+    </div>
+  </section>
+
 
   <section class="services" id="services">
     <div class="wrap">
@@ -531,38 +567,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
           <li data-town="lourinha"><h3><a href="areas/lourinha/">Lourinhã</a></h3><p class="mine" data-i18n="my_lou">At a beach bar, almost with my feet in the sand. Just me, the sea and nature.</p></li>
         </ul>
       </div>
-    </div>
-  </section>
-
-  <section class="about" id="about">
-    <div class="wrap about-grid">
-      <div class="portrait"><img src="img/virginie-about.jpg" alt="Portrait of Virginie Verschaete" width="1000" height="1483" loading="lazy"></div>
-      <div>
-        <div class="eyebrow" data-i18n="about_eyebrow">About</div>
-        <h2 data-i18n="about_title">Olá, I'm Virginie.</h2>
-        <p data-i18n="about_p1">I'm Belgian and I live in Foz do Arelho, close to the sea. This is where I truly feel at home. The waves, the light and the nature give me a sense of freedom every day; in Baleal, with the sea and the waves, I feel completely free.</p>
-        <p data-i18n="about_art">My love for real estate grew out of my love for art, and for architecture in particular: how a house catches the light, how a place lets you breathe. I built a wellness centre myself and designed its interior, warm and cosy. Since then, interiors have never let me go.</p>
-        <p data-i18n="about_born">I have been working with homes since 2017, and it feels like something I was born to do. That is why it gets my full focus, down to the smallest detail.</p>
-        <details class="fold"><summary data-i18n="more_about">Read more about my background</summary>
-        <p data-i18n="about_bg">My background is in business economics: I hold a postgraduate master's in Business Economics from KU Leuven and a European master's in Sport Management. In Belgium I ran an exclusive wellness centre, where I learned what premium service really means. In 2017 I built my first house in Portugal, followed by three more, all run as holiday rentals (Alojamento Local). From that experience I moved into real estate. I look at every property through the eyes of an owner, a builder and an investor.</p>
-        <p data-i18n="about_p2">Whether it is a family home, a building plot or an exclusive villa, every client gets the same approach: honest advice, clear communication and someone who stays involved until the keys change hands.</p>
-        <p data-i18n="about_p3">I have always loved a challenge. I am driven and, admittedly, a perfectionist. I prepare every viewing carefully, follow every file closely and answer every question, because buying or selling a home leaves no room for half measures.</p>
-        </details>
-        <div class="creds">
-          <div><strong>KU Leuven</strong><span data-i18n="cred1_d">Business economics</span></div>
-          <div><strong data-i18n="cred2_t">Since 2017</strong><span data-i18n="cred2_d">Building and renting in Portugal</span></div>
-          <div><strong data-i18n="cred3_t">4 houses</strong><span data-i18n="cred3_d">Built and run as holiday rentals</span></div>
-        </div>
-        <div class="sig">Virginie Verschaete</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="reviews" id="reviews" hidden>
-    <div class="wrap">
-      <div class="eyebrow" data-i18n="rev_eyebrow">Client stories</div>
-      <h2 data-i18n="rev_title">In the words of my clients.</h2>
-      <div class="rev-grid" id="revGrid"></div>
     </div>
   </section>
 

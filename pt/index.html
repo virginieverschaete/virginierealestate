@@ -297,6 +297,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .fold[open]>summary{margin-bottom:18px}
 .fold.light>summary{color:var(--gold);border-color:rgba(243,238,229,.25)}
 .contract-types.fold>summary{font:400 24px var(--display);letter-spacing:0;text-transform:none;color:var(--ink)}
+.areas+.contact{border-top:1px solid var(--line)}
+.reviews.cream figure{background:#fff}
 </style>
 </head>
 <body>
@@ -305,11 +307,11 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <a class="logo" href="#top"><img alt="Virginie Real Estate" height="60" src="../img/logo-main.svg" width="230"/></a>
 <button aria-controls="mainNav" aria-expanded="false" class="menu-btn" id="menuBtn">MENU</button>
 <nav id="mainNav">
+<a data-i18n="nav_about" href="#about">Sobre mim</a>
 <a data-i18n="nav_sell" href="#selling">Vender</a>
 <a data-i18n="nav_buy" href="#buying">Comprar</a>
 <a data-i18n="nav_forsale" href="#for-sale">À venda</a>
 <a data-i18n="nav_areas" href="#areas">Zonas</a>
-<a data-i18n="nav_about" href="#about">Sobre mim</a>
 <a data-i18n="nav_contact" href="#contact">Contacto</a>
 <div aria-label="Language" class="langs" role="group">
 <a class="lng" data-lang="en" href="../" hreflang="en">EN</a>
@@ -339,6 +341,36 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <div><strong>EN · NL · FR · PT</strong><span data-i18n="f2_d">Quatro línguas</span></div>
 <div><strong data-i18n="f3_t">Do início ao fim</strong><span data-i18n="f3_d">Da primeira visita à escritura</span></div>
 </div>
+</div>
+</section>
+<section class="about" id="about">
+<div class="wrap about-grid">
+<div class="portrait"><img alt="Portrait of Virginie Verschaete" height="1483" loading="lazy" src="../img/virginie-about.jpg" width="1000"/></div>
+<div>
+<div class="eyebrow" data-i18n="about_eyebrow">Sobre mim</div>
+<h2 data-i18n="about_title">Olá, sou a Virginie.</h2>
+<p data-i18n="about_p1">Sou belga e vivo na Foz do Arelho, perto do mar. É aqui que me sinto verdadeiramente em casa. As ondas, a luz e a natureza dão-me todos os dias uma sensação de liberdade; no Baleal, com o mar e as ondas, sinto-me completamente livre.</p>
+<p data-i18n="about_art">O meu amor pelo imobiliário nasceu do meu amor pela arte, e pela arquitetura em particular: a forma como uma casa capta a luz, como um lugar nos deixa respirar. Construí eu própria um centro de bem-estar e fiz a sua decoração, acolhedora e calorosa. Desde então, os interiores nunca mais me largaram.</p>
+<p data-i18n="about_born">Trabalho com casas desde 2017 e sinto que nasci para isto. Por isso dedico-lhe toda a minha atenção, até ao mais pequeno pormenor.</p>
+<details class="fold"><summary data-i18n="more_about">Saiba mais sobre o meu percurso</summary>
+<p data-i18n="about_bg">A minha formação é em economia empresarial: tenho um mestrado complementar em Economia Empresarial pela KU Leuven e um mestrado europeu em Gestão do Desporto. Na Bélgica geri um centro de bem-estar exclusivo, onde aprendi o que significa um serviço de excelência. Em 2017 construí a minha primeira casa em Portugal, a que se seguiram mais três, todas exploradas em Alojamento Local. Foi a partir dessa experiência que me tornei consultora imobiliária. Por isso olho para cada imóvel com os olhos de uma proprietária, de quem constrói e de uma investidora.</p>
+<p data-i18n="about_p2">Seja uma moradia familiar, um terreno para construção ou uma villa exclusiva, cada cliente tem a mesma abordagem: aconselhamento honesto, comunicação clara e acompanhamento até à entrega das chaves.</p>
+<p data-i18n="about_p3">Sempre gostei de desafios. Sou determinada e, confesso, perfeccionista. Preparo cada visita com cuidado, acompanho cada processo de perto e respondo a cada pergunta, porque comprar ou vender uma casa não admite meias medidas.</p>
+</details>
+<div class="creds">
+<div><strong>KU Leuven</strong><span data-i18n="cred1_d">Economia empresarial</span></div>
+<div><strong data-i18n="cred2_t">Desde 2017</strong><span data-i18n="cred2_d">Construir e arrendar em Portugal</span></div>
+<div><strong data-i18n="cred3_t">4 casas</strong><span data-i18n="cred3_d">Construídas e exploradas em AL</span></div>
+</div>
+<div class="sig">Virginie Verschaete</div>
+</div>
+</div>
+</section>
+<section class="reviews cream" hidden="" id="reviews">
+<div class="wrap">
+<div class="eyebrow" data-i18n="rev_eyebrow">Testemunhos</div>
+<h2 data-i18n="rev_title">Nas palavras dos meus clientes.</h2>
+<div class="rev-grid" id="revGrid"></div>
 </div>
 </section>
 <section class="services" id="services">
@@ -525,36 +557,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <li data-town="lourinha"><h3><a href="areas/lourinha/">Lourinhã</a></h3><p class="mine" data-i18n="my_lou">Num bar de praia, quase com os pés na areia. Só eu, o mar e a natureza.</p></li>
 </ul>
 </div>
-</div>
-</section>
-<section class="about" id="about">
-<div class="wrap about-grid">
-<div class="portrait"><img alt="Portrait of Virginie Verschaete" height="1483" loading="lazy" src="../img/virginie-about.jpg" width="1000"/></div>
-<div>
-<div class="eyebrow" data-i18n="about_eyebrow">Sobre mim</div>
-<h2 data-i18n="about_title">Olá, sou a Virginie.</h2>
-<p data-i18n="about_p1">Sou belga e vivo na Foz do Arelho, perto do mar. É aqui que me sinto verdadeiramente em casa. As ondas, a luz e a natureza dão-me todos os dias uma sensação de liberdade; no Baleal, com o mar e as ondas, sinto-me completamente livre.</p>
-<p data-i18n="about_art">O meu amor pelo imobiliário nasceu do meu amor pela arte, e pela arquitetura em particular: a forma como uma casa capta a luz, como um lugar nos deixa respirar. Construí eu própria um centro de bem-estar e fiz a sua decoração, acolhedora e calorosa. Desde então, os interiores nunca mais me largaram.</p>
-<p data-i18n="about_born">Trabalho com casas desde 2017 e sinto que nasci para isto. Por isso dedico-lhe toda a minha atenção, até ao mais pequeno pormenor.</p>
-<details class="fold"><summary data-i18n="more_about">Saiba mais sobre o meu percurso</summary>
-<p data-i18n="about_bg">A minha formação é em economia empresarial: tenho um mestrado complementar em Economia Empresarial pela KU Leuven e um mestrado europeu em Gestão do Desporto. Na Bélgica geri um centro de bem-estar exclusivo, onde aprendi o que significa um serviço de excelência. Em 2017 construí a minha primeira casa em Portugal, a que se seguiram mais três, todas exploradas em Alojamento Local. Foi a partir dessa experiência que me tornei consultora imobiliária. Por isso olho para cada imóvel com os olhos de uma proprietária, de quem constrói e de uma investidora.</p>
-<p data-i18n="about_p2">Seja uma moradia familiar, um terreno para construção ou uma villa exclusiva, cada cliente tem a mesma abordagem: aconselhamento honesto, comunicação clara e acompanhamento até à entrega das chaves.</p>
-<p data-i18n="about_p3">Sempre gostei de desafios. Sou determinada e, confesso, perfeccionista. Preparo cada visita com cuidado, acompanho cada processo de perto e respondo a cada pergunta, porque comprar ou vender uma casa não admite meias medidas.</p>
-</details>
-<div class="creds">
-<div><strong>KU Leuven</strong><span data-i18n="cred1_d">Economia empresarial</span></div>
-<div><strong data-i18n="cred2_t">Desde 2017</strong><span data-i18n="cred2_d">Construir e arrendar em Portugal</span></div>
-<div><strong data-i18n="cred3_t">4 casas</strong><span data-i18n="cred3_d">Construídas e exploradas em AL</span></div>
-</div>
-<div class="sig">Virginie Verschaete</div>
-</div>
-</div>
-</section>
-<section class="reviews" hidden="" id="reviews">
-<div class="wrap">
-<div class="eyebrow" data-i18n="rev_eyebrow">Testemunhos</div>
-<h2 data-i18n="rev_title">Nas palavras dos meus clientes.</h2>
-<div class="rev-grid" id="revGrid"></div>
 </div>
 </section>
 <section class="contact cream" id="contact">
