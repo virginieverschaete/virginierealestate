@@ -297,7 +297,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .fold[open]>summary{margin-bottom:18px}
 .fold.light>summary{color:var(--gold);border-color:rgba(243,238,229,.25)}
 .contract-types.fold>summary{font:400 24px var(--display);letter-spacing:0;text-transform:none;color:var(--ink)}
-.areas+.contact{border-top:1px solid var(--line)}
+.reviews+.services,.forsale+.contact{border-top:1px solid var(--line)}
 .reviews.cream figure{background:#fff}
 </style>
 </head>
@@ -308,10 +308,10 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <button aria-controls="mainNav" aria-expanded="false" class="menu-btn" id="menuBtn">MENU</button>
 <nav id="mainNav">
 <a data-i18n="nav_about" href="#about">Over mij</a>
+<a data-i18n="nav_areas" href="#areas">Regio</a>
 <a data-i18n="nav_sell" href="#selling">Verkopen</a>
 <a data-i18n="nav_buy" href="#buying">Kopen</a>
 <a data-i18n="nav_forsale" href="#for-sale">Te koop</a>
-<a data-i18n="nav_areas" href="#areas">Regio</a>
 <a data-i18n="nav_contact" href="#contact">Contact</a>
 <div aria-label="Language" class="langs" role="group">
 <a class="lng" data-lang="en" href="../" hreflang="en">EN</a>
@@ -366,7 +366,41 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 </div>
 </div>
 </section>
-<section class="reviews cream" hidden="" id="reviews">
+<section class="areas cream" id="areas">
+<div class="wrap">
+<div class="eyebrow" data-i18n="areas_eyebrow">Regio</div>
+<h2 data-i18n="areas_title">Waar ik werk</h2>
+<p class="intro" data-i18n="areas_intro">De Zilverkust, met focus op deze plaatsen en de gemeenten eromheen.</p>
+<div class="area-grid">
+<div class="map">
+<svg aria-label="Map of the Silver Coast with Alcobaça, São Martinho do Porto, Foz do Arelho, Caldas da Rainha, Óbidos, Bombarral and Lourinhã" role="img" viewbox="0 0 430 560">
+<path d="M0 0 L330 0 L292 50 L262 100 L246 128 L236 134 L238 146 L226 156 L205 185 L170 222 L140 250 L95 268 L50 280 L36 292 L55 302 L70 330 L92 380 L86 410 L70 460 L54 520 L45 560 L0 560 Z" fill="rgba(178,147,80,.08)"></path>
+<path d="M330 0 L292 50 L262 100 L246 128 L236 134 L238 146 L226 156 L205 185 L170 222 L140 250 L95 268 L50 280 L36 292 L55 302 L70 330 L92 380 L86 410 L70 460 L54 520 L45 560" fill="none" stroke="#b29350" stroke-width="1.4"></path>
+<ellipse cx="190" cy="236" fill="rgba(198,169,120,.18)" rx="20" ry="9" stroke="#c6a978" stroke-width=".8" transform="rotate(-30 190 236)"></ellipse>
+<text class="sea" transform="rotate(-62 40 150)" x="40" y="150">ATLÂNTICO</text>
+<g class="town" data-town="alcobaca"><circle cx="354" cy="100" fill="#c6a978" r="4.5"></circle><text text-anchor="middle" x="340" y="84">Alcobaça</text></g>
+<g class="town" data-town="smp"><circle cx="246" cy="140" fill="#c6a978" r="4.5"></circle><text x="258" y="144">São Martinho do Porto</text></g>
+<g class="town" data-town="foz"><circle cx="177" cy="220" fill="#c6a978" r="4.5"></circle><text text-anchor="end" x="164" y="206">Foz do Arelho</text></g>
+<g class="town" data-town="caldas"><circle cx="239" cy="250" fill="#c6a978" r="4.5"></circle><text x="252" y="254">Caldas da Rainha</text></g>
+<g class="town" data-town="obidos"><circle cx="223" cy="290" fill="#c6a978" r="4.5"></circle><text x="236" y="294">Óbidos</text></g>
+<g class="town" data-town="bombarral"><circle cx="227" cy="380" fill="#c6a978" r="4.5"></circle><text x="240" y="384">Bombarral</text></g>
+<g class="town" data-town="lourinha"><circle cx="112" cy="410" fill="#c6a978" r="4.5"></circle><text x="125" y="414">Lourinhã</text></g>
+<text style="fill:#7d786f;font-size:11px;letter-spacing:.2em" text-anchor="middle" x="225" y="540">↓ LISBOA</text>
+</svg>
+</div>
+<ul class="towns">
+<li data-town="alcobaca"><h3><a href="areas/alcobaca/">Alcobaça</a></h3><p class="mine" data-i18n="my_alc">Mijn plek: het klooster van Alcobaça, een middeleeuwse abdij en UNESCO-werelderfgoed. Het raakt me elke keer opnieuw.</p></li>
+<li data-town="smp"><h3><a href="areas/sao-martinho-do-porto/">São Martinho do Porto</a></h3><p class="mine" data-i18n="my_smp">Vlak naast de baai ligt Salir do Porto. De kapel daar is prachtig en zo rustgevend.</p></li>
+<li data-town="foz"><h3><a href="areas/foz-do-arelho/">Foz do Arelho</a></h3><p class="mine" data-i18n="my_foz">Hier woon ik, en hier voel ik me echt thuis. Dit is waar ik thuishoor.</p></li>
+<li data-town="caldas"><h3><a href="areas/caldas-da-rainha/">Caldas da Rainha</a></h3><p class="mine" data-i18n="my_cal">Hier speel ik tennis, als lid van de tennisclub van Caldas. Vooral het escada-toernooi vind ik geweldig: altijd klaar voor een nieuwe uitdaging.</p></li>
+<li data-town="obidos"><h3><a href="areas/obidos/">Óbidos</a></h3><p class="mine" data-i18n="my_obi">Mijn plek: de schommel met uitzicht over het oude stadje. Even stilzitten en genieten.</p></li>
+<li data-town="bombarral"><h3><a href="areas/bombarral/">Bombarral</a></h3><p class="mine" data-i18n="my_bom">Een keer per jaar ga ik naar de Buddha Eden-tuin, gewoon om te genieten.</p></li>
+<li data-town="lourinha"><h3><a href="areas/lourinha/">Lourinhã</a></h3><p class="mine" data-i18n="my_lou">Aan een strandbar, met de voeten bijna in het zand. Gewoon ik, de zee en de natuur.</p></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="reviews" hidden="" id="reviews">
 <div class="wrap">
 <div class="eyebrow" data-i18n="rev_eyebrow">Ervaringen van klanten</div>
 <h2 data-i18n="rev_title">In de woorden van mijn klanten.</h2>
@@ -522,40 +556,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <a class="btn solid js-listings" href="https://www.iadportugal.pt/en/real-estate-agent/virginie.verschaete" rel="noopener" target="_blank"><span data-i18n="cta_sale">Bekijk het aanbod</span><span class="arr">→</span></a>
 <a class="btn ghost" data-i18n="cta_search" href="#contact">Vertel me wat u zoekt</a>
 </div>
-</div>
-</div>
-</section>
-<section class="areas cream" id="areas">
-<div class="wrap">
-<div class="eyebrow" data-i18n="areas_eyebrow">Regio</div>
-<h2 data-i18n="areas_title">Waar ik werk</h2>
-<p class="intro" data-i18n="areas_intro">De Zilverkust, met focus op deze plaatsen en de gemeenten eromheen.</p>
-<div class="area-grid">
-<div class="map">
-<svg aria-label="Map of the Silver Coast with Alcobaça, São Martinho do Porto, Foz do Arelho, Caldas da Rainha, Óbidos, Bombarral and Lourinhã" role="img" viewbox="0 0 430 560">
-<path d="M0 0 L330 0 L292 50 L262 100 L246 128 L236 134 L238 146 L226 156 L205 185 L170 222 L140 250 L95 268 L50 280 L36 292 L55 302 L70 330 L92 380 L86 410 L70 460 L54 520 L45 560 L0 560 Z" fill="rgba(178,147,80,.08)"></path>
-<path d="M330 0 L292 50 L262 100 L246 128 L236 134 L238 146 L226 156 L205 185 L170 222 L140 250 L95 268 L50 280 L36 292 L55 302 L70 330 L92 380 L86 410 L70 460 L54 520 L45 560" fill="none" stroke="#b29350" stroke-width="1.4"></path>
-<ellipse cx="190" cy="236" fill="rgba(198,169,120,.18)" rx="20" ry="9" stroke="#c6a978" stroke-width=".8" transform="rotate(-30 190 236)"></ellipse>
-<text class="sea" transform="rotate(-62 40 150)" x="40" y="150">ATLÂNTICO</text>
-<g class="town" data-town="alcobaca"><circle cx="354" cy="100" fill="#c6a978" r="4.5"></circle><text text-anchor="middle" x="340" y="84">Alcobaça</text></g>
-<g class="town" data-town="smp"><circle cx="246" cy="140" fill="#c6a978" r="4.5"></circle><text x="258" y="144">São Martinho do Porto</text></g>
-<g class="town" data-town="foz"><circle cx="177" cy="220" fill="#c6a978" r="4.5"></circle><text text-anchor="end" x="164" y="206">Foz do Arelho</text></g>
-<g class="town" data-town="caldas"><circle cx="239" cy="250" fill="#c6a978" r="4.5"></circle><text x="252" y="254">Caldas da Rainha</text></g>
-<g class="town" data-town="obidos"><circle cx="223" cy="290" fill="#c6a978" r="4.5"></circle><text x="236" y="294">Óbidos</text></g>
-<g class="town" data-town="bombarral"><circle cx="227" cy="380" fill="#c6a978" r="4.5"></circle><text x="240" y="384">Bombarral</text></g>
-<g class="town" data-town="lourinha"><circle cx="112" cy="410" fill="#c6a978" r="4.5"></circle><text x="125" y="414">Lourinhã</text></g>
-<text style="fill:#7d786f;font-size:11px;letter-spacing:.2em" text-anchor="middle" x="225" y="540">↓ LISBOA</text>
-</svg>
-</div>
-<ul class="towns">
-<li data-town="alcobaca"><h3><a href="areas/alcobaca/">Alcobaça</a></h3><p class="mine" data-i18n="my_alc">Mijn plek: het klooster van Alcobaça, een middeleeuwse abdij en UNESCO-werelderfgoed. Het raakt me elke keer opnieuw.</p></li>
-<li data-town="smp"><h3><a href="areas/sao-martinho-do-porto/">São Martinho do Porto</a></h3><p class="mine" data-i18n="my_smp">Vlak naast de baai ligt Salir do Porto. De kapel daar is prachtig en zo rustgevend.</p></li>
-<li data-town="foz"><h3><a href="areas/foz-do-arelho/">Foz do Arelho</a></h3><p class="mine" data-i18n="my_foz">Hier woon ik, en hier voel ik me echt thuis. Dit is waar ik thuishoor.</p></li>
-<li data-town="caldas"><h3><a href="areas/caldas-da-rainha/">Caldas da Rainha</a></h3><p class="mine" data-i18n="my_cal">Hier speel ik tennis, als lid van de tennisclub van Caldas. Vooral het escada-toernooi vind ik geweldig: altijd klaar voor een nieuwe uitdaging.</p></li>
-<li data-town="obidos"><h3><a href="areas/obidos/">Óbidos</a></h3><p class="mine" data-i18n="my_obi">Mijn plek: de schommel met uitzicht over het oude stadje. Even stilzitten en genieten.</p></li>
-<li data-town="bombarral"><h3><a href="areas/bombarral/">Bombarral</a></h3><p class="mine" data-i18n="my_bom">Een keer per jaar ga ik naar de Buddha Eden-tuin, gewoon om te genieten.</p></li>
-<li data-town="lourinha"><h3><a href="areas/lourinha/">Lourinhã</a></h3><p class="mine" data-i18n="my_lou">Aan een strandbar, met de voeten bijna in het zand. Gewoon ik, de zee en de natuur.</p></li>
-</ul>
 </div>
 </div>
 </section>
