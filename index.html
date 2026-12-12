@@ -100,10 +100,11 @@ nav a:hover{color:var(--gold-text)}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
 .portrait::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--gold);z-index:-1}
 .about p{max-width:60ch;margin-top:20px;color:var(--text)}
-.creds{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.creds{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
 .creds strong{display:block;font-family:var(--display);font-weight:500;font-size:21px;color:var(--ink)}
 .creds span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#7d786f;margin-top:4px;line-height:1.5}
-@media (max-width:560px){.creds{grid-template-columns:1fr}}
+@media (max-width:860px){.creds{grid-template-columns:1fr 1fr}}
+.about-single{max-width:860px}
 .sig{font-family:var(--display);font-style:italic;font-size:24px;margin-top:28px;color:var(--ink)}
 
 /* Services */
@@ -336,16 +337,10 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <p class="talk"><a data-i18n="cta_talk" href="#contact">Book a conversation</a></p>
 </div>
 <figure class="hero-photo"><img alt="Virginie Verschaete, real estate agent on the Silver Coast" height="1672" src="img/virginie-hero.jpg" width="1100"/></figure>
-<div class="facts">
-<div><strong data-i18n="f1_t">Buyers &amp; sellers</strong><span data-i18n="f1_d">Homes, land, new builds</span></div>
-<div><strong>EN · NL · FR · PT</strong><span data-i18n="f2_d">Four languages</span></div>
-<div><strong data-i18n="f3_t">Start to finish</strong><span data-i18n="f3_d">From first visit to escritura</span></div>
-</div>
 </div>
 </section>
 <section class="about" id="about">
-<div class="wrap about-grid">
-<div class="portrait"><img alt="Portrait of Virginie Verschaete" height="1483" loading="lazy" src="img/virginie-about.jpg" width="1000"/></div>
+<div class="wrap about-single">
 <div>
 <div class="eyebrow" data-i18n="about_eyebrow">About</div>
 <h2 data-i18n="about_title">Olá, I'm Virginie.</h2>
@@ -357,12 +352,13 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <p data-i18n="about_p2">Whether it is a family home, a building plot or an exclusive villa, every client gets the same approach: honest advice, clear communication and someone who stays involved until the keys change hands.</p>
 <p data-i18n="about_p3">I have always loved a challenge. I am driven and, admittedly, a perfectionist. I prepare every viewing carefully, follow every file closely and answer every question, because buying or selling a home leaves no room for half measures.</p>
 </details>
+<div class="sig">Virginie Verschaete</div>
 <div class="creds">
-<div><strong>KU Leuven</strong><span data-i18n="cred1_d">Business economics</span></div>
+<div><strong data-i18n="f1_t">Buyers &amp; sellers</strong><span data-i18n="f1_d">Homes, land, new builds</span></div>
+<div><strong>EN · NL · FR · PT</strong><span data-i18n="f2_d">Four languages</span></div>
 <div><strong data-i18n="cred2_t">Since 2017</strong><span data-i18n="cred2_d">Building and renting in Portugal</span></div>
 <div><strong data-i18n="cred3_t">4 houses</strong><span data-i18n="cred3_d">Built and run as holiday rentals</span></div>
 </div>
-<div class="sig">Virginie Verschaete</div>
 </div>
 </div>
 </section>
