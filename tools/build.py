@@ -121,9 +121,67 @@ def build_home(lang):
     translate(soup, lang)
     set_head(soup, lang, META[lang]['title'], META[lang]['desc'], '', depth)
     org = base_org(soup); org['url'] = url(lang)
-    set_jsonld(soup, [org, {'@type': 'FAQPage', 'inLanguage': lang, 'mainEntity': faq_jsonld(soup)}])
-    fix_assets(soup, depth); lang_links(soup, lang, '', depth); listings(soup)
+    set_jsonld(soup, [org])
+    for sid in HOME_DROP: soup.find('section', id=sid).decompose()
+    fix_assets(soup, depth); lang_links(soup, lang, '', depth); listings(soup); fix_anchors(soup, '')
     out = ROOT / ('index.html' if lang == 'en' else f'{lang}/index.html')
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(str(soup), encoding='utf-8')
+
+# ---- sub pages: selling and buying ------------------------------------------------
+HOME_DROP = ['selling', 'buying', 'route', 'guide']
+SUB = {'sell': ['selling'], 'buy': ['buying', 'route', 'guide']}
+ANCHOR_PAGE = {'selling': 'sell/', 'selling-route': 'sell/', 'valuation': 'sell/',
+               'buying': 'buy/', 'buyers-agent': 'buy/', 'route': 'buy/', 'guide': 'buy/'}
+SUB_META = {
+ 'sell': {
+  'en': ("Sell your home on the Silver Coast", "Selling a house in Caldas da Rainha, Óbidos, Foz do Arelho or elsewhere on Portugal's Silver Coast: a realistic price, the documents you need, how the sale works, and a valuation request."),
+  'nl': ("Uw woning verkopen aan de Zilverkust", "Een huis verkopen in Caldas da Rainha, Óbidos, Foz do Arelho of elders aan de Portugese Zilverkust: een realistische prijs, de documenten die u nodig hebt, hoe de verkoop verloopt en een waardebepaling aanvragen."),
+  'fr': ("Vendre votre bien sur la Silver Coast", "Vendre une maison à Caldas da Rainha, Óbidos, Foz do Arelho ou ailleurs sur la Silver Coast au Portugal : un prix réaliste, les documents nécessaires, le déroulement de la vente et une demande d'estimation."),
+  'pt': ("Vender o seu imóvel na Costa de Prata", "Vender uma casa nas Caldas da Rainha, Óbidos, Foz do Arelho ou noutro ponto da Costa de Prata: um preço realista, os documentos necessários, como decorre a venda e um pedido de avaliação.")},
+ 'buy': {
+  'en': ("Buying a home on the Silver Coast", "Buying a house on Portugal's Silver Coast with a buyer's agent: the whole market searched for you, the buying process step by step, and answers to the questions international buyers ask first."),
+  'nl': ("Een woning kopen aan de Zilverkust", "Een huis kopen aan de Portugese Zilverkust met een aankoopmakelaar: de hele markt voor u doorzocht, het aankoopproces stap voor stap en antwoorden op de vragen die internationale kopers eerst stellen."),
+  'fr': ("Acheter un bien sur la Silver Coast", "Acheter une maison sur la Silver Coast au Portugal avec une agente de l'acheteur : tout le marché recherché pour vous, l'achat étape par étape et les réponses aux questions des acheteurs internationaux."),
+  'pt': ("Comprar casa na Costa de Prata", "Comprar casa na Costa de Prata com uma consultora do comprador: todo o mercado pesquisado por si, o processo de compra passo a passo e respostas às perguntas que os compradores internacionais fazem primeiro.")}}
+
+def fix_anchors(soup, home):
+    """Point #anchors that are not on this page to the page that holds them."""
+    ids = {t['id'] for t in soup.find_all(id=True)}
+    for a in soup.find_all('a', href=True):
+        m = re.match(r'^((?:\.\./)*)#([\w-]+)$', a['href'])
+        if not m: continue
+        aid = m.group(2)
+        if aid in ids: a['href'] = '#' + aid; continue
+        dest = ANCHOR_PAGE.get(aid, '')
+        a['href'] = home + dest + ('' if aid in ('selling', 'buying') else '#' + aid) if dest else home + '#' + aid
+        if not a['href']: a['href'] = './'
+
+def build_sub(lang, kind):
+    path = kind + '/'
+    depth = (0 if lang == 'en' else 1) + 1
+    home = '../'
+    soup = BeautifulSoup(TEMPLATE, 'html.parser')
+    translate(soup, lang)
+    keep = SUB[kind] + ['contact']
+    for sec in soup.find('main').find_all('section', recursive=False):
+        if sec.get('id') not in keep: sec.decompose()
+    first = soup.find('section', id=SUB[kind][0])
+    h = first.find('h2'); h.name = 'h1'; h['class'] = h.get('class', []) + ['sub-h']
+    label = T[lang]['nav_sell' if kind == 'sell' else 'nav_buy'] if lang != 'en' else ('Selling' if kind == 'sell' else 'Buying')
+    crumbs = BeautifulSoup(f'<div class="sub-crumbs{" cream" if "cream" in first.get("class", []) else ""}"><div class="wrap"><div class="crumbs"><a href="{home}">{TOWNS["labels"][lang]["home"]}</a> / <span>{label}</span></div></div></div>', 'html.parser')
+    first.insert_before(crumbs)
+    for a in soup.select('header nav a[href^="#"]'): a['href'] = home + a['href']
+    soup.select_one('header a.logo')['href'] = home
+    for a in soup.select('a[href="privacy/"]'): a['href'] = home + 'privacy/'
+    title, desc = SUB_META[kind][lang]
+    set_head(soup, lang, f"{title} | Virginie Real Estate", desc, path, depth)
+    org = base_org(soup); org['url'] = url(lang)
+    graph = [org, {'@type': 'WebPage', 'name': title, 'url': url(lang, path), 'inLanguage': lang}]
+    if kind == 'buy': graph.append({'@type': 'FAQPage', 'inLanguage': lang, 'mainEntity': faq_jsonld(soup)})
+    set_jsonld(soup, graph)
+    fix_assets(soup, depth); lang_links(soup, lang, path, depth); listings(soup); fix_anchors(soup, home)
+    out = ROOT / ((f'{lang}/' if lang != 'en' else '') + path + 'index.html')
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(str(soup), encoding='utf-8')
 
@@ -183,7 +241,7 @@ def build_town(lang, slug, t):
                  {'@type': 'ListItem', 'position': 2, 'name': t['name'], 'item': url(lang, path)}]},
              'publisher': {'@type': 'RealEstateAgent', 'name': 'Virginie Real Estate'}}
     set_jsonld(soup, [org, place])
-    fix_assets(soup, depth); lang_links(soup, lang, path, depth)
+    fix_assets(soup, depth); lang_links(soup, lang, path, depth); fix_anchors(soup, home)
     # remove the WhatsApp/page script parts that expect home sections: keep script, it is harmless
     out = ROOT / ((f'{lang}/' if lang != 'en' else '') + path + 'index.html')
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -215,7 +273,7 @@ def build_privacy(lang):
     set_head(soup, lang, f"{P['title']} | Virginie Real Estate", P['meta'], path, depth)
     org = base_org(soup); org['url'] = url(lang)
     set_jsonld(soup, [org, {'@type': 'WebPage', 'name': P['title'], 'url': url(lang, path), 'inLanguage': lang}])
-    fix_assets(soup, depth); lang_links(soup, lang, path, depth)
+    fix_assets(soup, depth); lang_links(soup, lang, path, depth); fix_anchors(soup, home)
     out = ROOT / ((f'{lang}/' if lang != 'en' else '') + path + 'index.html')
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(str(soup), encoding='utf-8')
@@ -236,14 +294,16 @@ def llms():
     src = (ROOT / 'src/llms.txt').read_text(encoding='utf-8')
     pages = '\n'.join(f"- [{TOWNS['towns'][s]['en']['h1']}]({url('en', f'areas/{s}/')})" for s in TOWNS['order'])
     langs = '\n'.join(f'- {n}: {url(l)}' for l, n in [('en', 'English'), ('nl', 'Nederlands'), ('fr', 'Français'), ('pt', 'Português')])
-    (ROOT / 'llms.txt').write_text(src + f'\n## Pages\n{langs}\n\n## Area guides\n{pages}\n', encoding='utf-8')
+    subs = f"- Selling: {url('en', 'sell/')}\n- Buying: {url('en', 'buy/')}"
+    (ROOT / 'llms.txt').write_text(src + f'\n## Pages\n{langs}\n{subs}\n\n## Area guides\n{pages}\n', encoding='utf-8')
 
 if __name__ == '__main__':
     for l in LANGS:
         build_home(l)
         build_privacy(l)
+        for k in SUB: build_sub(l, k)
         for s in TOWNS['order']:
             build_town(l, s, TOWNS['towns'][s])
-    sitemap([''] + [f'areas/{s}/' for s in TOWNS['order']] + ['privacy/'])
+    sitemap(['', 'sell/', 'buy/'] + [f'areas/{s}/' for s in TOWNS['order']] + ['privacy/'])
     llms()
     print('built', len(LANGS) * (1 + len(TOWNS['order'])), 'pages')
